@@ -20,8 +20,6 @@ jobs:
           javac -d out app/src/main/java/com/dinobot/DinoVision.java tools/SimTest.java
           java -cp out SimTest 0.30 90 2
 
-      - uses: android-actions/setup-android@v3
-
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
