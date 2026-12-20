@@ -24,7 +24,20 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Restore signing key
+        env:
+          KS_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/dinobot.keystore"
+            echo "KEYSTORE_PATH=$RUNNER_TEMP/dinobot.keystore" >> "$GITHUB_ENV"
+          else
+            echo "No KEYSTORE_B64 secret: using the auto-generated debug key"
+          fi
+
       - name: Build debug APK
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: gradle --no-daemon assembleDebug
 
       - uses: actions/upload-artifact@v4

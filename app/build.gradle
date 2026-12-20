@@ -2,6 +2,8 @@ plugins {
     id 'com.android.application'
 }
 
+def ksPath = System.getenv('KEYSTORE_PATH')
+
 android {
     namespace 'com.dinobot'
     compileSdk 34
@@ -17,5 +19,23 @@ android {
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // Fixed signing key (from GitHub secrets) so new builds install over old ones.
+    // Without it the build falls back to the auto-generated debug key.
+    if (ksPath) {
+        signingConfigs {
+            fixed {
+                storeFile file(ksPath)
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias 'dinobot'
+                keyPassword System.getenv('KEYSTORE_PASSWORD')
+            }
+        }
+        buildTypes {
+            debug {
+                signingConfig signingConfigs.fixed
+            }
+        }
     }
 }
