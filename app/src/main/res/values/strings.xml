@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dino Bot</string>
+    <string name="tap_label">Dino Bot tap service</string>
+    <string name="tap_desc">Lets Dino Bot tap the screen so it can jump in Chrome\'s dino game. It does not read screen content.</string>
+</resources>
